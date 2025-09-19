@@ -7,11 +7,18 @@ class User(AbstractUser):
     pass
 
 class Product(models.Model):
-    description = models.TextField(max_length=512)
-    image = models.ImageField()
     name = models.CharField(max_length=32, blank=False, null=True)
-    price = models.DecimalField()
+    description = models.TextField()
+    image = models.ImageField(upload_to='products/', blank=True, null=True)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.PositiveIntegerField()
+
+    @property
+    def in_stock(self):
+        return self.stock > 0
+    
+    def __str__(self):
+        return self.name
 
 class Order(models.Model):
     order_id = models.UUIDField(primary_key=True)
